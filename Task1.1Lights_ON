@@ -1,0 +1,26 @@
+const int LED_porch = 8;    
+const int LED_hallway = 7;  
+const int buttonPin = 2;     
+
+void setup() {
+  pinMode(LED_porch, OUTPUT);
+  pinMode(LED_hallway, OUTPUT);
+  pinMode(buttonPin, INPUT_PULLUP); 
+}
+
+void loop() {
+  if (digitalRead(buttonPin) == LOW) {
+    activateSmartLighting(); 
+  }
+}
+
+void activateSmartLighting() {
+  digitalWrite(LED_porch, HIGH);
+  digitalWrite(LED_hallway, HIGH);
+  
+  delay(30000); // 30 seconds
+  digitalWrite(LED_porch, LOW);
+
+  delay(30000); // Another 30 seconds
+  digitalWrite(LED_hallway, LOW);
+}
